@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "date_generated": "2025-11-04 09:32:26",
+    "original_dataset": "DiabetesMissingData.csv",
+    "processed_dataset": "DiabetesCleaned.csv"
+  },
+  "phase_1_data_understanding": {
+    "original_shape": [
+      768,
+      9
+    ],
+    "features": [
+      "Pregnant",
+      "Glucose",
+      "Diastolic_BP",
+      "Skin_Fold",
+      "Serum_Insulin",
+      "BMI",
+      "Diabetes_Pedigree",
+      "Age",
+      "Class"
+    ],
+    "data_types": {
+      "Pregnant": "int64",
+      "Glucose": "float64",
+      "Diastolic_BP": "float64",
+      "Skin_Fold": "float64",
+      "Serum_Insulin": "float64",
+      "BMI": "float64",
+      "Diabetes_Pedigree": "float64",
+      "Age": "int64",
+      "Class": "int64"
+    }
+  },
+  "phase_2_data_cleaning": {
+    "missing_values_detected": {
+      "Glucose": 0,
+      "Diastolic_BP": 0,
+      "Skin_Fold": 0,
+      "Serum_Insulin": 0,
+      "BMI": 0
+    },
+    "imputation_method": "Median (robust to outliers)",
+    "outlier_treatment": "IQR Winsorization (k=1.5)"
+  },
+  "phase_3_transformation": {
+    "engineered_features": [
+      "age_group (young, middle-aged, senior)",
+      "bmi_category (underweight, normal, overweight, obese)",
+      "glucose_category (normal, prediabetic, diabetic)"
+    ],
+    "encoding_methods": {
+      "age_group": "Ordinal (0-2)",
+      "bmi_category": "Ordinal (0-3)",
+      "glucose_category": "One-Hot"
+    },
+    "scaling_method": "StandardScaler (mean=0, std=1)"
+  },
+  "phase_4_reduction": {
+    "pca_components_95_variance": 9,
+    "top_features_mutual_info": {
+      "Glucose": 0.10860813617345833,
+      "BMI": 0.08387021741400358,
+      "glucose_diabetic": 0.07121692364003507,
+      "bmi_category_encoded": 0.05712866541236816,
+      "glucose_normal": 0.055189373454304524
+    }
+  },
+  "phase_5_imbalance": {
+    "original_distribution": {
+      "class_0": 500,
+      "class_1": 268
+    },
+    "imbalance_ratio": "1.87:1",
+    "balancing_method": "SMOTE (Synthetic Minority Over-sampling)"
+  },
+  "model_performance": {
+    "raw_data_accuracy": 0.7532,
+    "processed_data_accuracy": 0.7532,
+    "improvement_percentage": 0.0
+  },
+  "final_dataset": {
+    "shape": [
+      768,
+      16
+    ],
+    "features_count": 16,
+    "samples_count": 768
+  }
+}
