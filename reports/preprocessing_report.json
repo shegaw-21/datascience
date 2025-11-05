@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "date_generated": "2025-11-04 09:32:26",
+    "date_generated": "2025-11-04 21:48:37",
     "original_dataset": "DiabetesMissingData.csv",
     "processed_dataset": "DiabetesCleaned.csv"
   },
@@ -59,11 +59,11 @@
   "phase_4_reduction": {
     "pca_components_95_variance": 9,
     "top_features_mutual_info": {
-      "Glucose": 0.10860813617345833,
-      "BMI": 0.08387021741400358,
-      "glucose_diabetic": 0.07121692364003507,
-      "bmi_category_encoded": 0.05712866541236816,
-      "glucose_normal": 0.055189373454304524
+      "Glucose": 0.13150267696797813,
+      "glucose_diabetic": 0.09921836102726456,
+      "BMI": 0.09280718878900251,
+      "Age": 0.0700956200455165,
+      "glucose_normal": 0.06761374637023376
     }
   },
   "phase_5_imbalance": {
